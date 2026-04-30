@@ -4,7 +4,7 @@ import type { RootState } from '../index';
 export const baseApi = createApi({
 	reducerPath: 'api',
 	baseQuery: fetchBaseQuery({
-		baseUrl: 'http://localhost:5000/api',
+		baseUrl: process.env.NEXT_PUBLIC_BACKEND,
 		prepareHeaders: (headers, { getState }) => {
 			const token = (getState() as RootState).auth.token;
 			if (token) {
